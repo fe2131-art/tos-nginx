@@ -1,0 +1,137 @@
+# ============================================================
+# Multilingual file for the Nginx TOS 7 Docker application.
+# File name MUST be: nginx.lang
+# 26 languages per guide 8.5.1. Sections not translated are filled
+# with the English text (allowed by guide 9.2 / 8.5.3).
+# __PUBLISHER__ is replaced by tos_pipeline.py at build time.
+# ============================================================
+
+[zh-cn]
+name = "Nginx"
+auth = "__PUBLISHER__"
+descript = "Nginx 是运行在您的 TerraMaster NAS 单个容器中的快速 Web 服务器，基于官方 nginx Docker Hub 容器镜像打包（BSD-2-Clause）。它从应用数据文件夹中的 html 文件夹提供静态网站服务：首次启动时会创建示例页面，请将其替换为您自己的文件。服务器配置位于应用数据文件夹中的 conf.d 文件夹，高级用户可以编辑（例如添加反向代理）；编辑后请重启应用，配置错误将导致应用无法启动。它没有登录功能，连接为未加密的明文 HTTP，因此网络中的任何人都可以查看该网站：请仅在可信局域网中使用，切勿暴露到互联网。无需外部数据库。首次下载约 29 MB。"
+
+[zh-hk]
+name = "Nginx"
+auth = "__PUBLISHER__"
+descript = "Nginx 是運行在您的 TerraMaster NAS 單個容器中的快速 Web 伺服器，基於官方 nginx Docker Hub 容器映像打包（BSD-2-Clause）。它從應用程式資料夾中的 html 資料夾提供靜態網站服務：首次啟動時會建立範例頁面，請將其替換為您自己的檔案。伺服器設定位於應用程式資料夾中的 conf.d 資料夾，進階使用者可以編輯（例如新增反向代理）；編輯後請重新啟動應用程式，設定錯誤將導致應用程式無法啟動。它沒有登入功能，連接為未加密的明文 HTTP，因此網路中的任何人都可以檢視該網站：請僅在可信區域網路中使用，切勿暴露到網際網路。無需外部資料庫。首次下載約 29 MB。"
+
+[en-us]
+name = "Nginx"
+auth = "__PUBLISHER__"
+descript = "Nginx is a fast web server in a single container on your TerraMaster NAS, packaged from the official nginx Docker Hub container image (BSD-2-Clause). It serves a static website from the html folder in the app data folder: a sample page is created on first start, replace it with your own files. The server configuration lives in the conf.d folder in the app data folder and can be edited by advanced users (for example to add a reverse proxy); restart the app after editing, and a broken configuration will prevent it from starting. There is no login and the connection is plain HTTP without encryption, so anyone on your network can view the site: use it only on a trusted LAN and never expose it to the internet. No external database is needed. First download about 29 MB."
+
+[ko-kr]
+name = "Nginx"
+auth = "__PUBLISHER__"
+descript = "Nginx는 TerraMaster NAS의 단일 컨테이너에서 실행되는 빠른 웹 서버로, 공식 nginx Docker Hub 컨테이너 이미지(BSD-2-Clause)로 패키징되었습니다. 앱 데이터 폴더의 html 폴더에서 정적 웹사이트를 제공합니다. 첫 시작 시 샘플 페이지가 생성되며, 이를 자신의 파일로 교체하면 됩니다. 서버 구성은 앱 데이터 폴더의 conf.d 폴더에 있으며 고급 사용자가 편집할 수 있습니다(예: 리버스 프록시 추가). 편집 후 앱을 다시 시작해야 하며, 구성이 잘못되면 앱이 시작되지 않습니다. 로그인이 없고 연결이 암호화되지 않은 평문 HTTP이므로 네트워크의 누구나 사이트를 볼 수 있습니다. 신뢰할 수 있는 LAN에서만 사용하고 인터넷에 노출하지 마십시오. 외부 데이터베이스가 필요 없습니다. 첫 다운로드 약 29 MB."
+
+[ja-jp]
+name = "Nginx"
+auth = "__PUBLISHER__"
+descript = "Nginx は、TerraMaster NAS 上の単一コンテナで動作する高速 Web サーバーで、公式 nginx Docker Hub コンテナイメージ（BSD-2-Clause）からパッケージ化されています。アプリデータフォルダ内の html フォルダから静的 Web サイトを配信します。初回起動時にサンプルページが作成されるので、自分のファイルに置き換えてください。サーバー設定はアプリデータフォルダ内の conf.d フォルダにあり、上級ユーザーは編集できます（リバースプロキシの追加など）。編集後はアプリを再起動してください。設定が壊れているとアプリは起動しません。ログインはなく、接続は暗号化されていない平文 HTTP のため、ネットワーク上の誰もがサイトを閲覧できます。信頼できる LAN でのみ使用し、インターネットには決して公開しないでください。外部データベースは不要です。初回ダウンロード約 29 MB。"
+
+[de-de]
+name = "Nginx"
+auth = "__PUBLISHER__"
+descript = "Nginx ist ein schneller Webserver in einem einzigen Container auf Ihrem TerraMaster NAS, paketiert aus dem offiziellen nginx Docker-Hub-Container-Image (BSD-2-Clause). Er stellt eine statische Website aus dem html-Ordner im App-Datenordner bereit: Beim ersten Start wird eine Beispielseite erstellt, ersetzen Sie sie durch Ihre eigenen Dateien. Die Serverkonfiguration liegt im conf.d-Ordner im App-Datenordner und kann von erfahrenen Benutzern bearbeitet werden (zum Beispiel, um einen Reverse Proxy hinzuzufügen); starten Sie die App nach dem Bearbeiten neu, eine fehlerhafte Konfiguration verhindert den Start. Es gibt kein Login und die Verbindung ist unverschlüsseltes HTTP, sodass jeder in Ihrem Netzwerk die Website sehen kann: nur in einem vertrauenswürdigen LAN verwenden und niemals ins Internet exponieren. Keine externe Datenbank nötig. Erster Download ca. 29 MB."
+
+[fr-fr]
+name = "Nginx"
+auth = "__PUBLISHER__"
+descript = "Nginx est un serveur web rapide dans un seul conteneur sur votre NAS TerraMaster, empaqueté à partir de l'image de conteneur officielle nginx de Docker Hub (BSD-2-Clause). Il sert un site web statique depuis le dossier html du dossier de données de l'application : une page d'exemple est créée au premier démarrage, remplacez-la par vos propres fichiers. La configuration du serveur se trouve dans le dossier conf.d du dossier de données de l'application et peut être modifiée par les utilisateurs avancés (par exemple pour ajouter un proxy inverse) ; redémarrez l'application après modification, et une configuration incorrecte l'empêchera de démarrer. Il n'y a pas de connexion et la liaison est en HTTP simple sans chiffrement, donc toute personne sur votre réseau peut voir le site : à utiliser uniquement sur un LAN de confiance et ne jamais l'exposer à internet. Aucune base externe requise. Premier téléchargement environ 29 Mo."
+
+[it-it]
+name = "Nginx"
+auth = "__PUBLISHER__"
+descript = "Nginx è un server web veloce in un singolo container sul tuo NAS TerraMaster, pacchettizzato dall'immagine container ufficiale nginx di Docker Hub (BSD-2-Clause). Serve un sito web statico dalla cartella html nella cartella dati dell'app: al primo avvio viene creata una pagina di esempio, sostituiscila con i tuoi file. La configurazione del server si trova nella cartella conf.d nella cartella dati dell'app e può essere modificata dagli utenti avanzati (ad esempio per aggiungere un reverse proxy); riavvia l'app dopo la modifica, e una configurazione errata ne impedirà l'avvio. Non c'è login e la connessione è HTTP semplice senza cifratura, quindi chiunque sulla tua rete può vedere il sito: usalo solo su una LAN fidata e non esporlo mai a internet. Non serve un database esterno. Primo download circa 29 MB."
+
+[es-es]
+name = "Nginx"
+auth = "__PUBLISHER__"
+descript = "Nginx es un servidor web rápido en un único contenedor en su NAS TerraMaster, empaquetado desde la imagen de contenedor oficial nginx de Docker Hub (BSD-2-Clause). Sirve un sitio web estático desde la carpeta html en la carpeta de datos de la aplicación: al primer inicio se crea una página de ejemplo, sustitúyala por sus propios archivos. La configuración del servidor está en la carpeta conf.d en la carpeta de datos de la aplicación y los usuarios avanzados pueden editarla (por ejemplo, para añadir un proxy inverso); reinicie la aplicación después de editar, y una configuración incorrecta impedirá que se inicie. No hay inicio de sesión y la conexión es HTTP simple sin cifrado, así que cualquiera en su red puede ver el sitio: úselo solo en una LAN de confianza y nunca lo exponga a internet. No se necesita una base de datos externa. Primera descarga de unos 29 MB."
+
+[hu-hu]
+name = "Nginx"
+auth = "__PUBLISHER__"
+descript = "Az Nginx gyors webszerver egyetlen konténerben a TerraMaster NAS-án, a hivatalos nginx Docker Hub konténerképből csomagolva (BSD-2-Clause). Statikus webhelyet szolgál ki az alkalmazás adatkönyvtárában lévő html mappából: az első indításkor mintaloldal jön létre, cserélje le a saját fájljaira. A szerverkonfiguráció az alkalmazás adatkönyvtárában lévő conf.d mappában található, és a haladó felhasználók szerkeszthetik (például fordított proxy hozzáadásához); szerkesztés után indítsa újra az alkalmazást, a hibás konfiguráció megakadályozza az indulást. Nincs bejelentkezés, és a kapcsolat titkosítatlan, egyszerű HTTP, így a hálózatán bárki megtekintheti a webhelyet: csak megbízható LAN-on használja, és soha ne tegye ki az internetnek. Külső adatbázis nem szükséges. Első letöltés kb. 29 MB."
+
+[pl-pl]
+name = "Nginx"
+auth = "__PUBLISHER__"
+descript = "Nginx to szybki serwer WWW w jednym kontenerze na Twoim NAS TerraMaster, spakowany z oficjalnego obrazu kontenera nginx z Docker Hub (BSD-2-Clause). Udostępnia statyczną witrynę z folderu html w folderze danych aplikacji: przy pierwszym uruchomieniu tworzona jest przykładowa strona, zastąp ją własnymi plikami. Konfiguracja serwera znajduje się w folderze conf.d w folderze danych aplikacji i może być edytowana przez zaawansowanych użytkowników (na przykład w celu dodania odwrotnego proxy); po edycji uruchom aplikację ponownie, a błędna konfiguracja uniemożliwi jej uruchomienie. Nie ma logowania, a połączenie to zwykły HTTP bez szyfrowania, więc każdy w Twojej sieci może zobaczyć witrynę: używaj tylko w zaufanej sieci LAN i nigdy nie wystawiaj jej do internetu. Zewnętrzna baza danych nie jest potrzebna. Pierwsze pobranie około 29 MB."
+
+[tr-tr]
+name = "Nginx"
+auth = "__PUBLISHER__"
+descript = "Nginx, TerraMaster NAS'ınızdaki tek bir kapsayıcıda çalışan hızlı bir web sunucusudur; resmi nginx Docker Hub kapsayıcı görüntüsünden paketlenmiştir (BSD-2-Clause). Uygulama veri klasöründeki html klasöründen statik bir web sitesi sunar: ilk başlatmada örnek bir sayfa oluşturulur, bunu kendi dosyalarınızla değiştirin. Sunucu yapılandırması uygulama veri klasöründeki conf.d klasöründedir ve ileri düzey kullanıcılar tarafından düzenlenebilir (örneğin ters proxy eklemek için); düzenlemeden sonra uygulamayı yeniden başlatın, bozuk bir yapılandırma başlatılmasını engeller. Giriş yoktur ve bağlantı şifrelemesiz düz HTTP'dir, bu nedenle ağınızdaki herkes siteyi görebilir: yalnızca güvenilir bir LAN'da kullanın ve asla internete açmayın. Harici veritabanı gerekmez. İlk indirme yaklaşık 29 MB."
+
+[ru-ru]
+name = "Nginx"
+auth = "__PUBLISHER__"
+descript = "Nginx — быстрый веб-сервер в одном контейнере на вашем TerraMaster NAS, упакованный из официального контейнерного образа nginx с Docker Hub (BSD-2-Clause). Он раздаёт статический сайт из папки html в папке данных приложения: при первом запуске создаётся пример страницы, замените её своими файлами. Конфигурация сервера находится в папке conf.d в папке данных приложения и может редактироваться опытными пользователями (например, чтобы добавить обратный прокси); после редактирования перезапустите приложение, а ошибочная конфигурация не даст ему запуститься. Входа нет, а соединение — обычный HTTP без шифрования, поэтому любой в вашей сети может просматривать сайт: используйте только в доверенной локальной сети и никогда не открывайте доступ из интернета. Внешняя база данных не нужна. Первая загрузка около 29 МБ."
+
+[pt-pt]
+name = "Nginx"
+auth = "__PUBLISHER__"
+descript = "O Nginx é um servidor web rápido num único contentor no seu NAS TerraMaster, empacotado a partir da imagem de contentor oficial nginx do Docker Hub (BSD-2-Clause). Serve um site estático a partir da pasta html na pasta de dados da aplicação: no primeiro arranque é criada uma página de exemplo, substitua-a pelos seus ficheiros. A configuração do servidor está na pasta conf.d na pasta de dados da aplicação e pode ser editada por utilizadores avançados (por exemplo, para adicionar um proxy inverso); reinicie a aplicação após editar, e uma configuração incorreta impedirá o arranque. Não há início de sessão e a ligação é HTTP simples sem encriptação, pelo que qualquer pessoa na sua rede pode ver o site: use apenas numa LAN de confiança e nunca o exponha à internet. Não é necessária uma base de dados externa. Primeiro download cerca de 29 MB."
+
+[cs-cz]
+name = "Nginx"
+auth = "__PUBLISHER__"
+descript = "Nginx je rychlý webový server v jednom kontejneru na vašem NAS TerraMaster, zabalený z oficiálního kontejnerového obrazu nginx z Docker Hub (BSD-2-Clause). Poskytuje statický web ze složky html ve složce dat aplikace: při prvním spuštění se vytvoří ukázková stránka, nahraďte ji vlastními soubory. Konfigurace serveru je ve složce conf.d ve složce dat aplikace a pokročilí uživatelé ji mohou upravovat (například přidat reverzní proxy); po úpravě aplikaci restartujte, chybná konfigurace zabrání jejímu spuštění. Není zde přihlášení a připojení je prosté HTTP bez šifrování, takže kdokoli ve vaší síti může web vidět: používejte pouze v důvěryhodné síti LAN a nikdy jej nevystavujte internetu. Externí databáze není potřeba. První stažení asi 29 MB."
+
+[da-dk]
+name = "Nginx"
+auth = "__PUBLISHER__"
+descript = "Nginx er en hurtig webserver i en enkelt container på din TerraMaster NAS, pakket fra det officielle nginx Docker Hub-containerimage (BSD-2-Clause). Den serverer et statisk websted fra html-mappen i appens datamappe: ved første start oprettes en eksempelside, erstat den med dine egne filer. Serverkonfigurationen ligger i conf.d-mappen i appens datamappe og kan redigeres af avancerede brugere (for eksempel for at tilføje en reverse proxy); genstart appen efter redigering, og en forkert konfiguration vil forhindre den i at starte. Der er ingen login, og forbindelsen er almindelig HTTP uden kryptering, så alle på dit netværk kan se webstedet: brug den kun på et betroet LAN, og eksponer den aldrig til internettet. Ingen ekstern database er nødvendig. Første download ca. 29 MB."
+
+[nl-nl]
+name = "Nginx"
+auth = "__PUBLISHER__"
+descript = "Nginx is een snelle webserver in één container op uw TerraMaster NAS, verpakt vanuit de officiële nginx Docker Hub-containerimage (BSD-2-Clause). Het serveert een statische website vanuit de html-map in de app-datamap: bij de eerste start wordt een voorbeeldpagina gemaakt, vervang deze door uw eigen bestanden. De serverconfiguratie staat in de conf.d-map in de app-datamap en kan door gevorderde gebruikers worden bewerkt (bijvoorbeeld om een reverse proxy toe te voegen); herstart de app na het bewerken, en een foute configuratie voorkomt dat deze start. Er is geen login en de verbinding is gewoon HTTP zonder versleuteling, dus iedereen op uw netwerk kan de site bekijken: gebruik het alleen op een vertrouwd LAN en stel het nooit bloot aan internet. Geen externe database nodig. Eerste download ongeveer 29 MB."
+
+[nb-no]
+name = "Nginx"
+auth = "__PUBLISHER__"
+descript = "Nginx er en rask webserver i én container på din TerraMaster NAS, pakket fra det offisielle nginx Docker Hub-containerbildet (BSD-2-Clause). Den serverer et statisk nettsted fra html-mappen i appens datamappe: ved første oppstart opprettes en eksempelside, erstatt den med dine egne filer. Serverkonfigurasjonen ligger i conf.d-mappen i appens datamappe og kan redigeres av avanserte brukere (for eksempel for å legge til en omvendt proxy); start appen på nytt etter redigering, og en feil konfigurasjon vil hindre den i å starte. Det er ingen innlogging, og tilkoblingen er vanlig HTTP uten kryptering, så alle på nettverket ditt kan se nettstedet: bruk den bare på et pålitelig LAN og eksponer den aldri mot internett. Ingen ekstern database er nødvendig. Første nedlasting ca. 29 MB."
+
+[sv-se]
+name = "Nginx"
+auth = "__PUBLISHER__"
+descript = "Nginx är en snabb webbserver i en enda container på din TerraMaster NAS, paketerad från den officiella nginx Docker Hub-containeravbilden (BSD-2-Clause). Den serverar en statisk webbplats från html-mappen i appens datamapp: vid första start skapas en exempelsida, ersätt den med dina egna filer. Serverkonfigurationen finns i conf.d-mappen i appens datamapp och kan redigeras av avancerade användare (till exempel för att lägga till en omvänd proxy); starta om appen efter redigering, och en felaktig konfiguration hindrar den från att starta. Det finns ingen inloggning och anslutningen är vanlig HTTP utan kryptering, så alla på ditt nätverk kan se webbplatsen: använd den bara på ett betrott LAN och exponera den aldrig mot internet. Ingen extern databas behövs. Första nedladdning ca 29 MB."
+
+[el-gr]
+name = "Nginx"
+auth = "__PUBLISHER__"
+descript = "Το Nginx είναι ένας γρήγορος διακομιστής ιστού σε ένα μόνο κοντέινερ στο TerraMaster NAS σας, συσκευασμένος από την επίσημη εικόνα κοντέινερ nginx του Docker Hub (BSD-2-Clause). Εξυπηρετεί έναν στατικό ιστότοπο από τον φάκελο html στον φάκελο δεδομένων της εφαρμογής: κατά την πρώτη εκκίνηση δημιουργείται μια σελίδα παραδείγματος, αντικαταστήστε την με τα δικά σας αρχεία. Η διαμόρφωση του διακομιστή βρίσκεται στον φάκελο conf.d στον φάκελο δεδομένων της εφαρμογής και μπορεί να επεξεργαστεί από προχωρημένους χρήστες (για παράδειγμα για προσθήκη αντίστροφου διαμεσολαβητή)· επανεκκινήστε την εφαρμογή μετά την επεξεργασία, και μια λανθασμένη διαμόρφωση θα την εμποδίσει να ξεκινήσει. Δεν υπάρχει σύνδεση και η σύνδεση είναι απλό HTTP χωρίς κρυπτογράφηση, οπότε οποιοσδήποτε στο δίκτυό σας μπορεί να δει τον ιστότοπο: χρησιμοποιήστε το μόνο σε αξιόπιστο LAN και μην το εκθέσετε ποτέ στο διαδίκτυο. Δεν απαιτείται εξωτερική βάση δεδομένων. Πρώτη λήψη περίπου 29 MB."
+
+[ro-ro]
+name = "Nginx"
+auth = "__PUBLISHER__"
+descript = "Nginx este un server web rapid într-un singur container pe NAS-ul dvs. TerraMaster, ambalat din imaginea oficială de container nginx de pe Docker Hub (BSD-2-Clause). Servește un site web static din folderul html din folderul de date al aplicației: la prima pornire se creează o pagină exemplu, înlocuiți-o cu propriile fișiere. Configurația serverului se află în folderul conf.d din folderul de date al aplicației și poate fi editată de utilizatorii avansați (de exemplu pentru a adăuga un proxy invers); reporniți aplicația după editare, iar o configurație greșită o va împiedica să pornească. Nu există autentificare, iar conexiunea este HTTP simplu fără criptare, așa că oricine din rețeaua dvs. poate vedea site-ul: folosiți-l doar într-un LAN de încredere și nu îl expuneți niciodată la internet. Nu este necesară o bază de date externă. Prima descărcare aproximativ 29 MB."
+
+[th-th]
+name = "Nginx"
+auth = "__PUBLISHER__"
+descript = "Nginx เป็นเว็บเซิร์ฟเวอร์ที่รวดเร็วในคอนเทนเนอร์เดียวบน TerraMaster NAS ของคุณ บรรจุจากอิมเมจคอนเทนเนอร์ nginx อย่างเป็นทางการบน Docker Hub (BSD-2-Clause) ให้บริการเว็บไซต์แบบสแตติกจากโฟลเดอร์ html ในโฟลเดอร์ข้อมูลแอป: เมื่อเริ่มครั้งแรกจะสร้างหน้าตัวอย่างขึ้นมา ให้แทนที่ด้วยไฟล์ของคุณเอง การกำหนดค่าเซิร์ฟเวอร์อยู่ในโฟลเดอร์ conf.d ในโฟลเดอร์ข้อมูลแอป และผู้ใช้ขั้นสูงสามารถแก้ไขได้ (เช่น เพื่อเพิ่มรีเวิร์สพร็อกซี) ให้รีสตาร์ทแอปหลังแก้ไข และการกำหนดค่าที่ผิดจะทำให้แอปเริ่มไม่ได้ ไม่มีระบบล็อกอิน และการเชื่อมต่อเป็น HTTP ธรรมดาโดยไม่มีการเข้ารหัส ดังนั้นทุกคนในเครือข่ายของคุณสามารถดูเว็บไซต์ได้: ใช้เฉพาะใน LAN ที่เชื่อถือได้เท่านั้น และอย่าเปิดสู่อินเทอร์เน็ตเด็ดขาด ไม่ต้องใช้ฐานข้อมูลภายนอก ดาวน์โหลดครั้งแรกประมาณ 29 MB"
+
+[vi-vn]
+name = "Nginx"
+auth = "__PUBLISHER__"
+descript = "Nginx là máy chủ web nhanh trong một container duy nhất trên NAS TerraMaster của bạn, được đóng gói từ image container nginx chính thức trên Docker Hub (BSD-2-Clause). Nó phục vụ một trang web tĩnh từ thư mục html trong thư mục dữ liệu ứng dụng: khi khởi động lần đầu, một trang mẫu được tạo, hãy thay bằng tệp của bạn. Cấu hình máy chủ nằm trong thư mục conf.d trong thư mục dữ liệu ứng dụng và người dùng nâng cao có thể chỉnh sửa (ví dụ để thêm proxy ngược); hãy khởi động lại ứng dụng sau khi chỉnh sửa, và cấu hình sai sẽ khiến ứng dụng không khởi động được. Không có đăng nhập và kết nối là HTTP thường không mã hóa, nên bất kỳ ai trong mạng của bạn đều có thể xem trang web: chỉ dùng trong LAN tin cậy và không bao giờ đưa ra internet. Không cần cơ sở dữ liệu bên ngoài. Tải lần đầu khoảng 29 MB."
+
+[id-id]
+name = "Nginx"
+auth = "__PUBLISHER__"
+descript = "Nginx adalah server web cepat dalam satu kontainer di NAS TerraMaster Anda, dikemas dari image kontainer nginx resmi di Docker Hub (BSD-2-Clause). Server ini melayani situs web statis dari folder html di folder data aplikasi: pada awal pertama halaman contoh dibuat, ganti dengan berkas Anda sendiri. Konfigurasi server berada di folder conf.d di folder data aplikasi dan dapat diedit oleh pengguna tingkat lanjut (misalnya untuk menambahkan proksi terbalik); mulai ulang aplikasi setelah mengedit, dan konfigurasi yang rusak akan mencegahnya mulai. Tidak ada login dan koneksinya adalah HTTP biasa tanpa enkripsi, sehingga siapa pun di jaringan Anda dapat melihat situs: gunakan hanya di LAN tepercaya dan jangan pernah mengeksposnya ke internet. Tidak perlu basis data eksternal. Unduhan pertama sekitar 29 MB."
+
+[ar-sa]
+name = "Nginx"
+auth = "__PUBLISHER__"
+descript = "Nginx هو خادم ويب سريع في حاوية واحدة على جهاز TerraMaster NAS الخاص بك، مُعبأ من صورة حاوية nginx الرسمية على Docker Hub (BSD-2-Clause). يقدم موقعًا ثابتًا من مجلد html في مجلد بيانات التطبيق: عند بدء التشغيل لأول مرة يتم إنشاء صفحة نموذجية، استبدلها بملفاتك الخاصة. يوجد تكوين الخادم في مجلد conf.d في مجلد بيانات التطبيق ويمكن للمستخدمين المتقدمين تحريره (على سبيل المثال لإضافة وكيل عكسي)؛ أعد تشغيل التطبيق بعد التحرير، وسيمنع التكوين الخاطئ تشغيله. لا يوجد تسجيل دخول والاتصال هو HTTP عادي دون تشفير، لذا يمكن لأي شخص على شبكتك رؤية الموقع: استخدمه فقط على شبكة LAN موثوقة ولا تعرضه أبدًا للإنترنت. لا حاجة لقاعدة بيانات خارجية. التنزيل الأول حوالي 29 MB."
+
+[he-il]
+name = "Nginx"
+auth = "__PUBLISHER__"
+descript = "Nginx הוא שרת אינטרנט מהיר במכל יחיד על ה-NAS TerraMaster שלך, ארוז מתמונת המכל הרשמית של nginx ב-Docker Hub (BSD-2-Clause). הוא מגיש אתר סטטי מתיקיית html בתיקיית נתוני האפליקציה: בהפעלה הראשונה נוצר דף לדוגמה, החלף אותו בקבצים שלך. תצורת השרת נמצאת בתיקיית conf.d בתיקיית נתוני האפליקציה ומשתמשים מתקדמים יכולים לערוך אותה (למשל כדי להוסיף פרוקסי הפוך); הפעל מחדש את האפליקציה לאחר העריכה, ותצורה שגויה תמנע ממנה להתחיל. אין כניסה והחיבור הוא HTTP רגיל ללא הצפנה, כך שכל אחד ברשת שלך יכול לראות את האתר: השתמש בו רק ב-LAN מהימן ולעולם אל תחשוף אותו לאינטרנט. אין צורך במסד נתונים חיצוני. הורדה ראשונה כ-29 MB."

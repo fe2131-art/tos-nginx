@@ -1,0 +1,92 @@
+version: "3.8"
+
+services:
+  __APP_ID__:
+    # Official Nginx image (nginx on Docker Hub, the
+    # Docker Official Image), version-pinned to the
+    # 1.31.10-alpine tag for amd64 and arm64
+    # (verified from the registry index), not
+    # latest. A fast web server in one container: it
+    # serves a static website from the html folder
+    # in the app data folder, and the server
+    # configuration lives in the conf.d folder in
+    # the app data folder, so both can be edited
+    # from the NAS file manager. No external
+    # database is needed.
+    image: nginx:1.31.10-alpine
+    container_name: __APP_ID__
+    restart: unless-stopped
+    volumes:
+      # The TOS data folder holds the website files
+      # (html, mounted at the image's document root
+      # /usr/share/nginx/html) and the server
+      # configuration (conf.d, mounted at
+      # /etc/nginx/conf.d, which the image's main
+      # nginx.conf includes). Mounting the TOS data
+      # folder keeps the site and its configuration
+      # across restarts and upgrades; back them up
+      # with the rest of the NAS data. Empty folders
+      # are safe: the start command below seeds a
+      # default server configuration and a sample
+      # page on first start (verified live), and
+      # never overwrites existing files.
+      - /Volume1/DockerAppData/__APP_ID__/data/html:/usr/share/nginx/html
+      - /Volume1/DockerAppData/__APP_ID__/data/conf.d:/etc/nginx/conf.d
+    # Web port only (80 inside the container, the
+    # only port the image exposes). The seeded
+    # default configuration listens on 80 and
+    # serves the html folder; advanced users can
+    # edit the files in conf.d (for example to add
+    # a reverse proxy) and restart the app. Only
+    # this one host port is published, so extra
+    # listen ports added in the configuration are
+    # not reachable from the LAN unless they reuse
+    # port 80 with different server names.
+    ports:
+      - "18195:80"
+    environment:
+      - TZ=${TZ:-Asia/Shanghai}
+    # First-start seeding, then the image's own
+    # entrypoint and server command. If conf.d has
+    # no *.conf file yet, write the default server
+    # configuration (the same shape as the image's
+    # built-in default.conf, which the empty data
+    # folder mount would otherwise hide, leaving
+    # nginx with no server at all). If the html
+    # folder is completely empty, write a sample
+    # index.html and 50x.html. Existing files are
+    # never touched, so user edits survive
+    # restarts. A broken configuration in conf.d
+    # will prevent nginx from starting (disclosed
+    # in the .lang).
+    command: ["/bin/sh", "-c", "if ! ls /etc/nginx/conf.d/*.conf >/dev/null 2>&1; then printf '%s\n' 'server {' '    listen       80;' '    server_name  _;' '' '    location / {' '        root   /usr/share/nginx/html;' '        index  index.html index.htm;' '    }' '' '    error_page   500 502 503 504  /50x.html;' '    location = /50x.html {' '        root   /usr/share/nginx/html;' '    }' '}' > /etc/nginx/conf.d/default.conf; fi; if [ -z \"$(ls -A /usr/share/nginx/html)\" ]; then printf '%s\n' '<!DOCTYPE html>' '<html><head><meta charset=\"utf-8\"><title>Nginx on TerraMaster NAS</title></head>' '<body><h1>It works!</h1><p>This page is served by Nginx from the html folder in the app data folder. Replace index.html with your own static site.</p></body></html>' > /usr/share/nginx/html/index.html; printf '%s\n' '<!DOCTYPE html>' '<html><head><meta charset=\"utf-8\"><title>Error</title></head><body><h1>An error occurred.</h1></body></html>' > /usr/share/nginx/html/50x.html; fi; exec /docker-entrypoint.sh nginx -g 'daemon off;'"]
+    # There is no login and the connection is plain
+    # HTTP without encryption, so anyone who can
+    # reach the port can view the site. Use it only
+    # on a trusted LAN and never expose it to the
+    # internet (see the .lang, disclosed in all 26
+    # languages). Authentication and HTTPS are not
+    # set up; advanced users can add them in the
+    # conf.d configuration themselves.
+    healthcheck:
+      # HTTP probe of / over busybox wget (present
+      # in the Alpine image). / answers 200 once
+      # nginx is serving the seeded or user site;
+      # if the configuration is changed so / no
+      # longer answers 200, the container reports
+      # unhealthy even though nginx is running.
+      # Proxy variables are unset first so the
+      # probe always goes directly to loopback even
+      # if the host environment defines a proxy.
+      # Verified live: exit 0 against the running
+      # server, exit 1 against a wrong port.
+      test: ["CMD-SHELL", "unset http_proxy https_proxy HTTP_PROXY HTTPS_PROXY; wget -q -O /dev/null http://127.0.0.1:80/ || exit 1"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 15s
+
+x-app-meta:
+  web:
+    port: 18195
+    protocol: http

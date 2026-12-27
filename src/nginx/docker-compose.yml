@@ -15,26 +15,29 @@ services:
     # database is needed.
     image: nginx:1.31.10-alpine
     container_name: __APP_ID__
+    user: "101:101"
     restart: unless-stopped
+    # The TOS data folder holds the website files
+    # (html, mounted at the image's document root
+    # /usr/share/nginx/html) and the server
+    # configuration (conf.d, mounted at
+    # /etc/nginx/conf.d, which the image's main
+    # nginx.conf includes). Mounting the TOS data
+    # folder keeps the site and its configuration
+    # across restarts and upgrades; back them up
+    # with the rest of the NAS data. Empty folders
+    # are safe: the start command below seeds a
+    # default server configuration and a sample
+    # page on first start (verified live), and
+    # never overwrites existing files.
     volumes:
-      # The TOS data folder holds the website files
-      # (html, mounted at the image's document root
-      # /usr/share/nginx/html) and the server
-      # configuration (conf.d, mounted at
-      # /etc/nginx/conf.d, which the image's main
-      # nginx.conf includes). Mounting the TOS data
-      # folder keeps the site and its configuration
-      # across restarts and upgrades; back them up
-      # with the rest of the NAS data. Empty folders
-      # are safe: the start command below seeds a
-      # default server configuration and a sample
-      # page on first start (verified live), and
-      # never overwrites existing files.
       - /Volume1/DockerAppData/__APP_ID__/data/html:/usr/share/nginx/html
       - /Volume1/DockerAppData/__APP_ID__/data/conf.d:/etc/nginx/conf.d
-    # Web port only (80 inside the container, the
-    # only port the image exposes). The seeded
-    # default configuration listens on 80 and
+    # Web port only (8080 inside the container, the
+    # only port the image exposes after the -2
+    # migration to non-root; the image itself
+    # exposes 80, which the nginx user cannot bind).
+    # The seeded default configuration listens on 8080 and
     # serves the html folder; advanced users can
     # edit the files in conf.d (for example to add
     # a reverse proxy) and restart the app. Only
@@ -43,7 +46,7 @@ services:
     # not reachable from the LAN unless they reuse
     # port 80 with different server names.
     ports:
-      - "18195:80"
+      - "18195:8080"
     environment:
       - TZ=${TZ:-Asia/Shanghai}
     # First-start seeding, then the image's own
@@ -55,11 +58,17 @@ services:
     # nginx with no server at all). If the html
     # folder is completely empty, write a sample
     # index.html and 50x.html. Existing files are
-    # never touched, so user edits survive
-    # restarts. A broken configuration in conf.d
+    # never touched, except that on upgrade from -1 the
+    # packaged default.conf (byte-identical to the -1 seed)
+    # has its listen port migrated from 80 to 8080, because
+    # the non-root nginx user cannot bind port 80.
+    # User-edited files are left unchanged; if one still
+    # listens on port 80 the app fails visibly with
+    # instructions instead of starting.
+    # A broken configuration in conf.d
     # will prevent nginx from starting (disclosed
     # in the .lang).
-    command: ["/bin/sh", "-c", "if ! ls /etc/nginx/conf.d/*.conf >/dev/null 2>&1; then printf '%s\n' 'server {' '    listen       80;' '    server_name  _;' '' '    location / {' '        root   /usr/share/nginx/html;' '        index  index.html index.htm;' '    }' '' '    error_page   500 502 503 504  /50x.html;' '    location = /50x.html {' '        root   /usr/share/nginx/html;' '    }' '}' > /etc/nginx/conf.d/default.conf; fi; if [ -z \"$(ls -A /usr/share/nginx/html)\" ]; then printf '%s\n' '<!DOCTYPE html>' '<html><head><meta charset=\"utf-8\"><title>Nginx on TerraMaster NAS</title></head>' '<body><h1>It works!</h1><p>This page is served by Nginx from the html folder in the app data folder. Replace index.html with your own static site.</p></body></html>' > /usr/share/nginx/html/index.html; printf '%s\n' '<!DOCTYPE html>' '<html><head><meta charset=\"utf-8\"><title>Error</title></head><body><h1>An error occurred.</h1></body></html>' > /usr/share/nginx/html/50x.html; fi; exec /docker-entrypoint.sh nginx -g 'daemon off;'"]
+    command: ["/bin/sh", "-c", "set -e; if ! ls /etc/nginx/conf.d/*.conf >/dev/null 2>&1; then printf '%s\n' 'server {' '    listen       8080;' '    server_name  _;' '' '    location / {' '        root   /usr/share/nginx/html;' '        index  index.html index.htm;' '    }' '' '    error_page   500 502 503 504  /50x.html;' '    location = /50x.html {' '        root   /usr/share/nginx/html;' '    }' '}' > /etc/nginx/conf.d/default.conf || { echo 'nginx-fe2131art: cannot seed default.conf (data folder not writable)' >&2; exit 1; }; fi; if [ -z \"$(ls -A /usr/share/nginx/html)\" ]; then printf '%s\n' '<!DOCTYPE html>' '<html><head><meta charset=\"utf-8\"><title>Nginx on TerraMaster NAS</title></head>' '<body><h1>It works!</h1><p>This page is served by Nginx from the html folder in the app data folder. Replace index.html with your own static site.</p></body></html>' > /usr/share/nginx/html/index.html || { echo 'nginx-fe2131art: cannot seed index.html (data folder not writable)' >&2; exit 1; }; printf '%s\n' '<!DOCTYPE html>' '<html><head><meta charset=\"utf-8\"><title>Error</title></head><body><h1>An error occurred.</h1></body></html>' > /usr/share/nginx/html/50x.html || { echo 'nginx-fe2131art: cannot seed 50x.html (data folder not writable)' >&2; exit 1; }; fi; if [ -f /etc/nginx/conf.d/default.conf ]; then _m=/etc/nginx/conf.d/default.conf; _s=$(sha256sum \"$_m\" 2>/dev/null | cut -d' ' -f1); if [ \"$_s\" = \"e16c64b44240884025c2846cb984142720c43e55248d51ae53c1728877b1524b\" ] || [ \"$_s\" = \"48801b39b849818cd0a79221fa1e2b60aa198453368fdd46071d4b9883f5777c\" ] || [ \"$_s\" = \"efa188be1737505f5a060f88ad942f605920f227dddd9b49bcfb75a97a334ec2\" ]; then sed -i -e 's/listen       80;/listen       8080;/' -e 's/listen  [[]::[]]:80;/listen  [::]:8080;/' \"$_m\" || { echo 'nginx-fe2131art: cannot migrate default.conf listen 80 to 8080 (data folder not writable)' >&2; exit 1; }; fi; if grep -qE '^[[:space:]]*listen[[:space:]]+([[]::[]]:)?80([[:space:]]|;)' \"$_m\"; then echo 'nginx-fe2131art: default.conf still listens on port 80, which the non-root nginx user cannot bind. Edit conf.d/default.conf and change listen 80 to listen 8080, then restart the app.' >&2; exit 1; fi; fi; for _c in /etc/nginx/conf.d/*.conf; do [ -f \"$_c\" ] || continue; if grep -qE '^[[:space:]]*listen[[:space:]]+([[]::[]]:)?80([[:space:]]|;)' \"$_c\"; then echo \"nginx-fe2131art: $_c still listens on port 80, which the non-root nginx user cannot bind. Change listen 80 to listen 8080 in that file, then restart the app.\" >&2; exit 1; fi; done; rm -rf /tmp/nginx; cp -r /etc/nginx /tmp/nginx; mkdir -p /tmp/nginx/temp; sed -i '/^[[:space:]]*pid[[:space:]]/d' /tmp/nginx/nginx.conf; printf 'pid /tmp/nginx/nginx.pid;\n' >> /tmp/nginx/nginx.conf; sed -i '/^[[:space:]]*http[[:space:]]*{/a\\    client_body_temp_path /tmp/nginx/temp/client_temp;\\n    proxy_temp_path /tmp/nginx/temp/proxy_temp;\\n    fastcgi_temp_path /tmp/nginx/temp/fastcgi_temp;\\n    uwsgi_temp_path /tmp/nginx/temp/uwsgi_temp;\\n    scgi_temp_path /tmp/nginx/temp/scgi_temp;' /tmp/nginx/nginx.conf; nginx -t -c /tmp/nginx/nginx.conf; exec /docker-entrypoint.sh nginx -c /tmp/nginx/nginx.conf -g 'daemon off;'"]
     # There is no login and the connection is plain
     # HTTP without encryption, so anyone who can
     # reach the port can view the site. Use it only
@@ -80,7 +89,7 @@ services:
       # if the host environment defines a proxy.
       # Verified live: exit 0 against the running
       # server, exit 1 against a wrong port.
-      test: ["CMD-SHELL", "unset http_proxy https_proxy HTTP_PROXY HTTPS_PROXY; wget -q -O /dev/null http://127.0.0.1:80/ || exit 1"]
+      test: ["CMD-SHELL", "unset http_proxy https_proxy HTTP_PROXY HTTPS_PROXY; wget -q -O /dev/null http://127.0.0.1:8080/ || exit 1"]
       interval: 30s
       timeout: 5s
       retries: 3
